@@ -1,17 +1,18 @@
 body {
+    display: flex;
     font-family: 'Nunito', Arial, sans-serif;
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 100%;
-    padding: 100px 900px;
+    min-height: 100vh;
+    margin: 0;
 }
 
 .tabs-container {
     position: relative;
     cursor: pointer;
     border: 2px black solid;
-    max-width: 7em;
+    max-width: 9em;
     border-radius: 6px;
     padding: 0 5px 0 2px;
     display: flex;
@@ -22,7 +23,12 @@ body {
 
 .tab-button {
     font-family: 'Nunito', Arial, sans-serif;
-    font-size: 0.75em;
+    font-size: 1em;
+    width: 9em;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     cursor: pointer;
     border: none;
     background: none;
@@ -37,21 +43,30 @@ body {
 }
 
 .tab-list {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: -1px;
+    width: 100%;
+    z-index: 10;
     display: none;
     flex-direction: column;
     justify-content: left;
-    padding: 0;
     margin: 0;
+    padding: 0;
+    border: 2px black solid;
+    border-radius: 5px;
+    box-sizing: border-box;
 }
 
 .tab-item {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: stretch;
-    border-radius: 5px;
+    justify-content: space-between;
+    border-radius: 4px;
+    box-sizing: border-box;
+    padding-right: 3px;
     width: 100%;
-    margin: 0;
 }
 
 .tab-item:hover {
@@ -59,8 +74,8 @@ body {
 }
 
 .tab-cross {
+    display: none;
     width: 0.8em;
-    padding-left: 1.67em;
 }
 
 .tab-text {
@@ -69,7 +84,12 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: left;
-    margin: 0.5em 2.3em 0.5em 0.5em;
+    padding: 0.5em 5em 0.5em 0.5em;
+    margin: 0;
+}
+
+.tab-item.active .tab-cross {
+    display: block;
 }
 
 .active {

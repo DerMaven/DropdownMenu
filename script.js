@@ -1,7 +1,7 @@
 const dropButton = document.querySelector(".tab-menu-container");
 const dropList = document.querySelector(".tab-list");
-const dropItems = document.querySelectorAll(".tabs-item");
-const dropCrosses = document.querySelectorAll(".tab-crosses");
+const dropItems = document.querySelectorAll(".tab-item");
+const dropCrosses = document.querySelectorAll(".tab-cross");
 
 dropButton.addEventListener("click", () => {
     dropList.classList.toggle("active");
@@ -10,10 +10,10 @@ dropButton.addEventListener("click", () => {
 for (let item of dropItems) {
     item.addEventListener("click", () => {
         for (const existingItem of dropItems) {
-            if (existingItem.classList.contains("active")) {
-                existingItem.classList.remove("active");
-            }
+            existingItem.classList.remove("active");
+            existingItem.querySelector(".tab-cross").classList.remove("active");
         }
-        dropButton.textContent = item.textContent;
+        dropButton.querySelector(".tab-text").textContent = item.querySelector(".tab-text").textContent;
+        item.querySelector(".tab-cross").classList.toggle("active");
     })
 }
