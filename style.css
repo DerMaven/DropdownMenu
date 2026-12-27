@@ -22,6 +22,7 @@ body {
 
 .tab-button {
     font-family: 'Nunito', Arial, sans-serif;
+    font-size: 0.75em;
     cursor: pointer;
     border: none;
     background: none;
@@ -36,7 +37,7 @@ body {
 }
 
 .tab-list {
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: left;
     padding: 0;
@@ -69,4 +70,8 @@ body {
     flex-wrap: wrap;
     justify-content: left;
     margin: 0.5em 2.3em 0.5em 0.5em;
+}
+
+.active {
+    display: flex;
 }
